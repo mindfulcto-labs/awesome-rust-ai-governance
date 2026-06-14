@@ -56,8 +56,8 @@ The category Rust took outright. By late 2025 the choice was between several mat
 
 The category is rewriting itself off Python and Go right now. Track the Rust entrants.
 
-- **[vLLM Router](https://github.com/vllm-project/vllm/tree/main/vllm/router)** — vLLM's router rewrite from Python to Rust shipped December 2025 ([release notes](https://blog.vllm.ai/2025/12/13/vllm-router-release.html)). The canary the wider category followed.
-- **[TGI Router](https://github.com/huggingface/text-generation-inference)** — Hugging Face TGI's router has been Rust since launch. Battle-tested.
+- **[vLLM Router](https://github.com/vllm-project/vllm/tree/main/vllm/router)**. vLLM's router rewrite from Python to Rust shipped December 2025 ([release notes](https://blog.vllm.ai/2025/12/13/vllm-router-release.html)). The canary the wider category followed.
+- **[TGI Router](https://github.com/huggingface/text-generation-inference)**. Hugging Face TGI's router has been Rust since launch. Battle-tested.
 - **[TensorZero](https://github.com/tensorzero/tensorzero)**. 5k+ stars. Rust LLM gateway with eval and observability built in. Strong governance angle; explicit OTel support.
 - **[Helicone AI Gateway](https://github.com/Helicone/ai-gateway)**. Rust gateway, acquired by Mintlify in March 2026. Maintenance status is the open question; the architecture is still worth reading.
 - **[AISIX](https://github.com/apache/apisix-ai)** by API7.ai. Early. Apache APISIX's Rust AI extension; the lineage matters because APISIX's gateway is operationally mature.
@@ -66,9 +66,9 @@ The category is rewriting itself off Python and Go right now. Track the Rust ent
 
 The gap the rest of the portfolio walks into. Listed here so you can see the absence.
 
-- **[`sentinel-rs`](https://github.com/mindfulcto-labs/sentinel-rs)** (planned, mid-2026). The single-binary Rust runtime guardrail and audit-emission sidecar this list is the sister list of. Listed here honestly; v0.1 not yet shipped at time of writing.
-- **[`redact-core`](https://github.com/sumeetsingh02/redact-core)** and **[`pii-vault`](https://github.com/pii-vault/pii-vault)** — earlier Rust PII redaction libraries. Useful for reading the design space. Neither dominant.
-- **[`presidio-rs`](https://github.com/microsoft/presidio)** — no official Rust port from Microsoft. The Python original (Presidio) remains the reference; community ports exist at varying maturity.
+- **The gap a single-binary runtime guardrail + audit-emission sidecar would fill.** Rust gateway projects (TensorZero, Helicone, TGI Router) handle routing and observability. A Rust component that does PII redaction, prompt-injection scanning, and EU AI Act Article 12-aligned audit emission in one sidecar binary, sitting either as a Wasm filter or as a process next to the gateway, is the missing piece. The portfolio for that gap is forming; nothing dominant yet.
+- **[`redact-core`](https://github.com/sumeetsingh02/redact-core)** and **[`pii-vault`](https://github.com/pii-vault/pii-vault)**. Earlier Rust PII redaction libraries. Useful for reading the design space. Neither dominant.
+- **[`presidio-rs`](https://github.com/microsoft/presidio)**. No official Rust port from Microsoft. The Python original (Presidio) remains the reference; community ports exist at varying maturity.
 - **[`llm-guard`](https://github.com/protectai/llm-guard)** by ProtectAI. Python, not Rust. Listed because it is the reference for prompt-injection detection patterns that any Rust port has to match.
 
 ## Observability and Audit
@@ -95,7 +95,7 @@ The category EU AI Act Article 12 and DORA both push on. Tooling here matters mo
 Mostly Python-dominant; the Rust angle is systems benchmarks, not quality evals.
 
 - **[criterion.rs](https://github.com/bheisler/criterion.rs)** by Brook Heisler. The canonical Rust microbench framework. Use for harness overhead measurements. Listed because every Rust governance project needs a defendable latency story.
-- **[`rag-bench-rs`](https://github.com/mindfulcto-labs/rag-bench-rs)** (planned, mid-2026). The Rust end-to-end RAG benchmark this list cross-links. Listed honestly with the v0.1 status; ships from this org.
+- **The Rust end-to-end RAG benchmark gap.** Python has `ragas` and `DeepEval`; the Rust side has microbench frameworks like `criterion.rs` but no equivalent end-to-end suite that measures retrieval quality alongside latency, memory, and throughput. The benchmark needs to exist; nothing dominant yet.
 
 ## Edge and WASM
 
