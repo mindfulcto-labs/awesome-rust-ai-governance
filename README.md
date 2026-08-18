@@ -47,7 +47,8 @@ The category Rust took outright. By late 2025 the choice was between several mat
 
 - **[Qdrant](https://github.com/qdrant/qdrant)** by Qdrant. 25k+ stars. The category leader. HNSW + filtering done well, gRPC + REST, sharding, multi-tenant. Self-hostable. Use this for the median production case.
 - **[LanceDB](https://github.com/lancedb/lancedb)** by LanceDB. 10k+ stars. Embedded-first. Storage is on object stores. Strong choice when you want vector search without operating a database. Good Python and TS bindings.
-- **[pgvecto.rs](https://github.com/tensorchord/pgvecto.rs)** and **[pgvectorscale](https://github.com/timescale/pgvectorscale)**. Postgres extensions in Rust. Use these when the rest of your data already lives in Postgres and you want vector search without standing up new infrastructure.
+- **[pgvectorscale](https://github.com/timescale/pgvectorscale)** by Timescale. Postgres vector extension in Rust. Use it when the rest of your data already lives in Postgres and you want vector search without standing up new infrastructure.
+- **[VectorChord](https://github.com/supervc-stack/VectorChord)**. The actively maintained successor to pgvecto.rs. The other Rust path to vector search inside Postgres.
 - **[Meilisearch](https://github.com/meilisearch/meilisearch)** by Meili. 55k+ stars. Search engine first, vector-aware second. Pick this when full-text search dominates and vectors are the bolt-on.
 - **[Tantivy](https://github.com/quickwit-oss/tantivy)** by Quickwit. 14k+ stars. Lucene-shaped full-text search in Rust. Library, not service. Build on top when you need to embed search.
 - **[swiftide](https://github.com/bosun-ai/swiftide)** by Bosun. 500+ stars. Rust framework for indexing and querying. Not a database; the orchestrator that sits in front of one.
@@ -56,18 +57,16 @@ The category Rust took outright. By late 2025 the choice was between several mat
 
 The category is rewriting itself off Python and Go right now. Track the Rust entrants.
 
-- **[vLLM Router](https://github.com/vllm-project/vllm/tree/main/vllm/router)**. vLLM's router rewrite from Python to Rust shipped December 2025 ([release notes](https://blog.vllm.ai/2025/12/13/vllm-router-release.html)). The canary the wider category followed.
+- **[vLLM Router](https://github.com/vllm-project/router)**. vLLM's router rewrite from Python to Rust shipped December 2025 ([release notes](https://blog.vllm.ai/2025/12/13/vllm-router-release.html)). The canary the wider category followed.
 - **[TGI Router](https://github.com/huggingface/text-generation-inference)**. Hugging Face TGI's router has been Rust since launch. Battle-tested.
 - **[TensorZero](https://github.com/tensorzero/tensorzero)**. 5k+ stars. Rust LLM gateway with eval and observability built in. Strong governance angle; explicit OTel support.
-- **[Helicone AI Gateway](https://github.com/Helicone/ai-gateway)**. Rust gateway, acquired by Mintlify in March 2026. Maintenance status is the open question; the architecture is still worth reading.
-- **[AISIX](https://github.com/apache/apisix-ai)** by API7.ai. Early. Apache APISIX's Rust AI extension; the lineage matters because APISIX's gateway is operationally mature.
+- **[Helicone AI Gateway](https://github.com/Helicone/ai-gateway)**. Rust gateway with routing, caching, and rate limiting. Commit cadence has slowed since late 2025; the architecture is still worth reading.
 
 ## Guardrails, Redaction, and Runtime Safety
 
 The gap the rest of the portfolio walks into. Listed here so you can see the absence.
 
 - **The gap a single-binary runtime guardrail + audit-emission sidecar would fill.** Rust gateway projects (TensorZero, Helicone, TGI Router) handle routing and observability. A Rust component that does PII redaction, prompt-injection scanning, and EU AI Act Article 12-aligned audit emission in one sidecar binary, sitting either as a Wasm filter or as a process next to the gateway, is the missing piece. The portfolio for that gap is forming; nothing dominant yet.
-- **[`redact-core`](https://github.com/sumeetsingh02/redact-core)** and **[`pii-vault`](https://github.com/pii-vault/pii-vault)**. Earlier Rust PII redaction libraries. Useful for reading the design space. Neither dominant.
 - **[`presidio-rs`](https://github.com/microsoft/presidio)**. No official Rust port from Microsoft. The Python original (Presidio) remains the reference; community ports exist at varying maturity.
 - **[`llm-guard`](https://github.com/protectai/llm-guard)** by ProtectAI. Python, not Rust. Listed because it is the reference for prompt-injection detection patterns that any Rust port has to match.
 
@@ -119,7 +118,7 @@ The pattern. Read these once and the rest of the list makes sense.
 
 ## How this list is maintained
 
-One curator (Venkat). Weekly star-count refresh via a small CI job. Quarterly review for entry relevance; entries that lose relevance get moved to `archive.md` with a one-line eulogy. Hard ceiling at 80 entries; adding a new one over the ceiling requires removing one.
+One curator (Venkat). Entries are reviewed against the freshness bar below; entries that lose relevance get removed. Hard ceiling at 80 entries; adding a new one over the ceiling requires removing one.
 
 The bar for adding an entry:
 
